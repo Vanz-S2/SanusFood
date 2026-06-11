@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SanusFood - Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <section class="login-screen" id="loginScreen">
+    <div class="login-panel">
+      <div class="brand-side">
+        <h1><span>Sanus</span>Food</h1>
+        <p class="m-0">Sistema Integrado de Segurança Nutricional e Sanitária</p>
+        <small>Controle sanitário, rastreabilidade, sensores IoT, alertas e auditoria.</small>
+      </div>
+      <div class="login-form">
+        <h2>Acesso administrativo</h2>
+        <p class="text-muted">Entre para acessar o painel de monitoramento sanitário.</p>
+        <form id="loginForm">
+          <div class="mb-3">
+            <label for="email" class="form-label">E-mail</label>
+            <input class="form-control" id="email" type="email" placeholder="gestor@sanusfood.com" required>
+          </div>
+          <div class="mb-3">
+            <label for="senha" class="form-label">Senha</label>
+            <input class="form-control" id="senha" type="password" placeholder="Informe a senha" required>
+          </div>
+          <div class="mb-3">
+            <label for="mfa" class="form-label">Código MFA</label>
+            <input class="form-control" id="mfa" type="text" placeholder="000000" required>
+          </div>
+          <button class="btn btn-success w-100" type="submit">
+            <i class="bi bi-shield-lock"></i>
+            Entrar no SanusFood
+          </button>
+          <div id="msgLogin" class="text-danger mt-3"></div>
+          <p class="text-muted mt-3 mb-0">Teste: gestor@sanusfood.com / 123456 / MFA 000000</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="admin-shell" id="adminShell">
+    <aside class="sidebar">
+      <h1><span>Sanus</span>Food</h1>
+      <nav id="menuList"></nav>
+    </aside>
+    <section class="main-area">
+      <header class="topbar">
+        <div>
+          <strong>Controle sanitário e ODS 2</strong>
+          <div class="text-muted small">RDC 216/2004, rastreabilidade e prevenção de riscos alimentares</div>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-success btn-sm" onclick="simularLeituraSensor()">
+            <i class="bi bi-broadcast"></i> Simular IoT
+          </button>
+          <button class="btn btn-outline-secondary btn-sm" onclick="sair()">
+            <i class="bi bi-box-arrow-left"></i> Sair
+          </button>
+        </div>
+      </header>
+      <main class="content" id="content"></main>
+    </section>
+  </section>
+  <script src="js/script.js"></script>
+</body>
+</html>
